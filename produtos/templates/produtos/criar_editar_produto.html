@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h2>{{ titulo }}</h2>
+        <hr>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {# --- SE ESTIVER EDITANDO, EXIBE OS CAMPOS FIXOS COMO TEXTO --- #}
+            {% if form.instance and form.instance.pk %}
+                <p><strong>Código SKU:</strong> {{ form.instance.codigo_sku|default:"-" }}</p>
+                <p><strong>Unidade de Medida:</strong> {{ form.instance.unidade_medida }}</p>
+                <p><strong>Quantidade em Estoque:</strong> {{ form.instance.quantidade_estoque }}</p>
+                <hr>
+            {% endif %}
+
+            {{ form.as_p }} 
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Salvar</button>
+                <a href="{% url 'lista_produtos' %}" class="btn btn-secondary ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
